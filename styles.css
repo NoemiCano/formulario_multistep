@@ -1,6 +1,9 @@
 :root {
     --color_primary: rgb(67, 141, 98);
     --color_white: rgb(233, 233, 233);
+    --color_actual: rgb(47, 104, 71);
+    --color_completado: rgb(67, 141, 98);
+
 }
 
 * {
@@ -13,7 +16,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-header {
+.infoHotel {
     background-color: var(--color_primary);
     color: var(--color_white);
     display: flex;
@@ -30,4 +33,53 @@ header {
     border-radius: 8px;
     border: 1px solid var(--color_white);
     background-color: var(--color_white);
+}
+
+dialog {
+    margin: 0 auto;
+    width: 80%;
+    margin-top: 10%;
+}
+
+.reserva {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.reserva__header {
+    width: 90%;
+}
+
+.reserva__title {
+    padding-top: 20px;
+    margin: 0;
+    text-align: left;
+}
+
+.pasos {
+    display: flex;
+    list-style: none;
+    width: 90%;
+    padding: 0;
+    margin: 0;
+    gap: 8px;
+}
+
+.pasos li {
+    flex: 1;
+    text-align: center;
+    border-top: 3px solid rgb(219, 219, 219);
+    padding-top: 8px;
+    transition: border-color 0.25s ease;
+}
+
+.pasos li.completado {
+  border-top-color: var(--color_completado);
+}
+
+.pasos li.activo {
+  border-top-color: var(--color_actual);
 }

@@ -7,11 +7,47 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
+    <section class="infoHotel">
         <h1>Hotel Mirador del Retiro</h1>
         <p>Habitaciones con vistas al parque, a conco minutos de la Puerta de Alcalá</p>
-        <button class="btnBooking">Reservar ahora</button>
-    </header>
+        <button id="btnReservar" class="btnBooking">Reservar ahora</button>
+        <dialog id="gestionarReserva">
+            <section class="reserva">
+                <header class="reserva__header">
+                    <h2 class="reserva__title">Tu reserva</h2>
+                </header>
+                <ol class="pasos">
+                    <li>1. Fechas</li>
+                    <li>2. Habitación</li>
+                    <li>3. Tus datos</li>
+                    <li>4. Confirmar</li>
+                </ol>
+                <form novalidate>
+                    <fieldset>
+                        <legend>¿Cuándo venís?</legend>
+    
+                        <label>Entrada</label>
+                        <label>Salida</label>
+    
+                        <input type="text">
+                        <input type="text">
+    
+                        <label>Adultos</label>
+                        <label>Niños</label>
+    
+                        <input type="text">
+                        <input type="text">
+                    </fieldset>
+                    <footer>
+                        <button>Anterior</button>
+                        <button>Siguiente</button>
+                        <button>Cancelar</button>
+                        <button>Confirmar reserva</button>
+                    </footer>
+                </form>
+            </section>
+        </dialog>
+    </section>
     
     <script src="script.js"></script>
 </body>
