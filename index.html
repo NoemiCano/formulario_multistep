@@ -1,54 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Mirador</title>
-    <link rel="stylesheet" href="styles.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Hotel Mirador</title>
+	<link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    <section class="infoHotel">
-        <h1>Hotel Mirador del Retiro</h1>
-        <p>Habitaciones con vistas al parque, a conco minutos de la Puerta de Alcalá</p>
-        <button id="btnReservar" class="btnBooking">Reservar ahora</button>
-        <dialog id="gestionarReserva">
-            <section class="reserva">
-                <header class="reserva__header">
-                    <h2 class="reserva__title">Tu reserva</h2>
-                </header>
-                <ol class="pasos">
-                    <li>1. Fechas</li>
-                    <li>2. Habitación</li>
-                    <li>3. Tus datos</li>
-                    <li>4. Confirmar</li>
-                </ol>
-                <form novalidate>
-                    <fieldset>
-                        <legend>¿Cuándo venís?</legend>
-    
-                        <label>Entrada</label>
-                        <label>Salida</label>
-    
-                        <input type="text">
-                        <input type="text">
-    
-                        <label>Adultos</label>
-                        <label>Niños</label>
-    
-                        <input type="text">
-                        <input type="text">
-                    </fieldset>
-                    <footer>
-                        <button>Anterior</button>
-                        <button>Siguiente</button>
-                        <button>Cancelar</button>
-                        <button>Confirmar reserva</button>
-                    </footer>
-                </form>
-            </section>
-        </dialog>
-    </section>
-    
-    <script src="script.js"></script>
+	<section class="infoHotel">
+		<h1>Hotel Mirador del Retiro</h1>
+		<p>Habitaciones con vistas al parque, a conco minutos de la Puerta de Alcalá</p>
+		<button id="btnReservar" class="btnBooking">Reservar ahora</button>
+		<dialog id="gestionarReserva">
+			<section class="reserva">
+				<header class="reserva__header">
+					<h2 class="reserva__title">Tu reserva</h2>
+				</header>
+				<ol class="pasos">
+					<li>1. Fechas</li>
+					<li>2. Habitación</li>
+					<li>3. Tus datos</li>
+					<li>4. Confirmar</li>
+				</ol>
+				<form novalidate>
+					<fieldset class="step1">
+						<legend>¿Cuándo venís?</legend>
+
+						<label>Entrada</label>
+						<label>Salida</label>
+
+						<input type="date">
+						<input type="date">
+
+						<label>Adultos</label>
+						<label>Niños</label>
+
+						<input type="number">
+						<input type="number">
+					</fieldset>
+
+					<fieldset class="step2">
+						<legend>Elige habitación</legend>
+
+						<label class="room-card">
+							<input type="radio" name="habitacion" value="estandar">
+							<div class="room-info">
+								<p><strong>Estándar</strong> · 90 € / noche</p>
+								<span>Cama doble, vista a la calle</span>
+							</div>
+						</label>
+
+						<label class="room-card">
+							<input type="radio" name="habitacion" value="superior">
+							<div class="room-info">
+								<p><strong>Superior</strong> · 120 € / noche</p>
+								<span>Cama king, vista al parque</span>
+							</div>
+						</label>
+
+						<label class="room-card">
+							<input type="radio" name="habitacion" value="suite">
+							<div class="room-info">
+								<p><strong>Suite</strong> · 200 € / noche</p>
+								<span>Salón independiente y terraza</span>
+							</div>
+						</label>
+
+						<div class="room-extras">
+							<p class="extras-title">Extras</p>
+
+							<label class="extra-item">
+								<input type="checkbox" name="extras" value="desayuno">
+								<span>Desayuno buffet · 12 € por persona y noche</span>
+							</label>
+
+							<label class="extra-item">
+								<input type="checkbox" name="extras" value="parking">
+								<span>Parking · 15 € por noche</span>
+							</label>
+
+							<p class="price-estimate"></p>
+						</div>
+					</fieldset>
+
+					<fieldset class="step3">
+						<legend>Datos del titular</legend>
+
+						<label>Nombre</label>
+						<label>Apellidos</label>
+
+						<input type="text">
+						<input type="text">
+
+						<label class="email">E-mail</label>
+						<input type="email" class="email__input">
+
+						<label class="telefono">Teléfono</label>
+						<input type="tel" class="telefono__input">
+
+						<label class="peticiones">Peticiones especiales (opcional)</label>
+						<textarea id="peticiones" name="peticiones" rows="4" class="peticiones__input"></textarea>
+					</fieldset>
+
+					<fieldset class="step4">
+						<legend>Revisa tu reserva</legend>
+
+						<div class="step4__box">
+							<label class="step4__boxTitle">Estancia</label>
+							<p class="estancia__dates">Del 24 de diciembre al 27 de diciembre (3 noches)</p>
+							<p class="estancia__guests">2 adultos, 1 niños</p>
+						</div>
+
+						<div class="step4__box">
+							<label class="step4__boxTitle">Habitación</label>
+							<p class="room__type">Habitacion superior</p>
+							<p class="room__extra">Extras: desayuno y parking</p>
+						</div>
+
+						<div class="step4__box">
+							<label class="step4__boxTitle">Titular</label>
+							<p class="titular__name">Miguel Guzman</p>
+							<p class="titular__mail">miguel.guzman@gmail.com <span class="titular__tel"> · 123456789</span></p>
+						</div>
+
+						<div class="step4__totalPrice">
+							<span>Total: <strong>348 €</strong></span>
+						</div>
+					</fieldset>
+
+					<footer class="btn">
+						<button class="btnBack">Anterior</button>
+						<button class="btnNext">Siguiente</button>
+						<button class="btnCancel">Cancelar</button>
+						<button class="btnConfirm">Confirmar reserva</button>
+					</footer>
+				</form>
+			</section>
+		</dialog>
+	</section>
+
+	<script src="script.js"></script>
 </body>
+
 </html>
