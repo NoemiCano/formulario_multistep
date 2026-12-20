@@ -40,6 +40,8 @@ body {
 	cursor: pointer;
 }
 
+/* #region ------------ Dialog ------------ */
+
 dialog {
 	margin: 0 auto;
 	width: 80%;
@@ -111,6 +113,10 @@ form {
 	width: 90%;
 }
 
+fieldset {
+	border: none;
+}
+
 legend {
 	font-weight: 600;
 	font-size: 22px;
@@ -118,11 +124,9 @@ legend {
 	padding-left: 0;
 }
 
-fieldset {
-	border: none;
-}
+/* #endregion */
 
-/* ------------------- STEP 1 --------------------------- */
+/* #region ------------ STEP 1 ------------ */
 
 .step1 {
 	display: grid;
@@ -136,7 +140,9 @@ input {
 	border-radius: 6px;
 }
 
-/* ------------------- STEP 2 --------------------------- */
+/* #endregion */
+
+/* #region ------------ STEP 2 ------------ */
 
 .room-card {
 	display: flex;
@@ -165,7 +171,9 @@ input {
 	margin-top: 15px;
 }
 
-/* ------------------- STEP 3 --------------------------- */
+/* #endregion */
+
+/* #region ------------ STEP 3 ------------ */
 
 .step3 {
 	display: grid;
@@ -182,7 +190,9 @@ input {
 	grid-column: span 2;
 }
 
-/* ------------------- STEP 4 --------------------------- */
+/* #endregion */
+
+/* #region ------------ STEP 4 ------------ */
 
 .step4 {
 	display: flex;
@@ -212,7 +222,9 @@ input {
 	margin-top: 20px;
 }
 
-/* ------------------- Botones Footer --------------------------- */
+/* #endregion */
+
+/* #region ------------ Botones Footer ------------ */
 
 .btn {
 	margin-top: 30px;
@@ -246,12 +258,12 @@ input {
 	color: white;
 }
 
+/* #endregion */
 
-/* ---------------------- Modal de abandono --------------------- */
+/* #region ------------ Modal de abandono ------------ */
 
 #confirmarAbandono {
 	width: fit-content;
-	max-width: calc(100vw - 32px);
 	margin: auto;
 	padding: 0;
 	border: 0;
@@ -260,7 +272,7 @@ input {
 }
 
 .confirmAbandono {
-	width: min(290px, calc(100vw - 32px));
+	width: 300px;
 	margin: 0;
 	padding: 14px;
 	border: none;
@@ -316,8 +328,9 @@ input {
 	backdrop-filter: blur(1.5px);
 }
 
+/* #endregion */
 
-/* ------------ REserva confirmada --------------- */
+/* #region ------------ Reserva confirmada ------------ */
 
 .confirmacionReserva {
     width: min(90%, 900px);
@@ -335,3 +348,4 @@ input {
 .confirmacionReserva p {
     line-height: 1.5;
 }
+/* #endregion */

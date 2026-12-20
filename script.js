@@ -1,5 +1,4 @@
 // Abrir modal
-
 const btnReservar = document.getElementById("btnReservar");
 const modalGestionarReserva = document.getElementById("gestionarReserva");
 
@@ -20,19 +19,19 @@ const btnSeguirReserva = document.getElementById("btnSeguirReserva");
 const btnAbandonarReserva = document.getElementById("btnAbandonarReserva");
 
 // Formulario
-
 let reservas = [];
 
 const formulario = document.getElementById("formReserva");
 const fieldsets = [...formulario.querySelectorAll("fieldset")];
+
 let pasoActual = 0;
-const indicadoresPaso = [
-	...modalGestionarReserva.querySelectorAll(".pasos li")
-];
+
+const indicadoresPaso = [...modalGestionarReserva.querySelectorAll(".pasos li")];
+
 const campoEntrada = document.getElementById("entrada");
 const campoSalida = document.getElementById("salida");
 const campoAdultos = document.getElementById("adultos");
-const campoNinos = document.getElementById("children");
+const campoChildren = document.getElementById("children");
 const precioEstimado = formulario.querySelector(".price-estimate");
 
 const tarifasHabitacion = {
@@ -42,14 +41,12 @@ const tarifasHabitacion = {
 };
 
 // Confirmacion reserva
-
 const avisoConfirmacion = document.getElementById("confirmacionReserva");
 const nombreConfirmacion = document.getElementById("confirmacionNombre");
 const codigoConfirmacion = document.getElementById("confirmacionCodigo");
 const emailConfirmacion = document.getElementById("confirmacionEmail");
 
 // Funciones
-
 function mostrarPaso(indice) {
 	pasoActual = indice;
 
@@ -111,7 +108,7 @@ function actualizarPrecioEstimado() {
 	);
 
 	if (!fechasEnOrden || !campoAdultos.value ||
-		!campoAdultos.checkValidity() || !campoNinos.checkValidity()) {
+		!campoAdultos.checkValidity() || !campoChildren.checkValidity()) {
 		return;
 	}
 
@@ -133,7 +130,7 @@ function actualizarPrecioEstimado() {
 	}
 
 	const numeroAdultos = Number(campoAdultos.value);
-	const numeroNinos = Number(campoNinos.value || 0);
+	const numeroNinos = Number(campoChildren.value || 0);
 	const personas = numeroAdultos + numeroNinos;
 	const tarifaNoche = tarifasHabitacion[habitacionSeleccionada.value];
 
@@ -151,10 +148,7 @@ function actualizarPrecioEstimado() {
 		total += 15 * noches;
 	}
 
-	const totalFormateado = new Intl.NumberFormat("es-ES", {
-		minimumFractionDigits: 2,
-		maximumFractionDigits: 2
-	}).format(total);
+	const totalFormateado = total.toFixed(2);
 
 	const textoNoches = noches === 1 ? "noche" : "noches";
 
@@ -165,25 +159,25 @@ function actualizarPrecioEstimado() {
 }
 
 function generarLocalizador() {
-    const caracteres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let localizador = "MR-";
+	const caracteres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+	let localizador = "MR-";
 
-    for (let i = 0; i < 6; i++) {
-        const indice = Math.floor(Math.random() * caracteres.length);
-        localizador += caracteres[indice];
-    }
+	for (let i = 0; i < 6; i++) {
+		const indice = Math.floor(Math.random() * caracteres.length);
+		localizador += caracteres[indice];
+	}
 
-    return localizador;
+	return (localizador);
 }
 
 function formatearFecha(fechaISO) {
 	const [anio, mes, dia] = fechaISO.split("-").map(Number);
 
-	return new Intl.DateTimeFormat("es-ES", {
+	return new Date(anio, mes - 1, dia).toLocaleDateString("es-ES", {
 		day: "numeric",
 		month: "long",
 		year: "numeric"
-	}).format(new Date(anio, mes - 1, dia));
+	});
 }
 
 function actualizarResumen() {
@@ -199,7 +193,7 @@ function actualizarResumen() {
 	const telefono = formulario.querySelector(".telefono__input").value.trim();
 
 	const numeroAdultos = Number(campoAdultos.value);
-	const numeroNinos = Number(campoNinos.value || 0);
+	const numeroNinos = Number(campoChildren.value || 0);
 	const textoAdultos =
 		`${numeroAdultos} ${numeroAdultos === 1 ? "adulto" : "adultos"}`;
 	const textoNinos = numeroNinos > 0
@@ -259,7 +253,7 @@ function actualizarResumen() {
 		`${calculo.totalFormateado} €`;
 }
 
-[campoEntrada, campoSalida, campoAdultos, campoNinos].forEach((campo) => {
+[campoEntrada, campoSalida, campoAdultos, campoChildren].forEach((campo) => {
 	campo.addEventListener("input", actualizarPrecioEstimado);
 });
 
@@ -308,44 +302,44 @@ btnAbandonarReserva.addEventListener("click", () => {
 });
 
 formulario.addEventListener("submit", (event) => {
-    event.preventDefault();
+	event.preventDefault();
 
-    const calculo = actualizarPrecioEstimado();
+	const calculo = actualizarPrecioEstimado();
 
-    if (!calculo) {
-        return;
-    }
+	if (!calculo) {
+		return;
+	}
 
-    const habitacion = formulario.querySelector(
-        'input[name="habitacion"]:checked'
-    );
+	const habitacion = formulario.querySelector(
+		'input[name="habitacion"]:checked'
+	);
 
-    const reserva = {
-        localizador: generarLocalizador(),
-        nombre: document.getElementById("nombre").value.trim(),
-        apellidos: document.getElementById("apellidos").value.trim(),
-        email: formulario.querySelector(".email__input").value.trim(),
-        telefono: formulario.querySelector(".telefono__input").value.trim(),
-        entrada: campoEntrada.value,
-        salida: campoSalida.value,
-        adultos: Number(campoAdultos.value),
-        ninos: Number(campoNinos.value || 0),
-        habitacion: habitacion.value,
-        extras: [
-            ...formulario.querySelectorAll('input[name="extras"]:checked')
-        ].map((extra) => extra.value),
-        total: calculo.total
-    };
+	const reserva = {
+		localizador: generarLocalizador(),
+		nombre: document.getElementById("nombre").value.trim(),
+		apellidos: document.getElementById("apellidos").value.trim(),
+		email: formulario.querySelector(".email__input").value.trim(),
+		telefono: formulario.querySelector(".telefono__input").value.trim(),
+		entrada: campoEntrada.value,
+		salida: campoSalida.value,
+		adultos: Number(campoAdultos.value),
+		ninos: Number(campoChildren.value || 0),
+		habitacion: habitacion.value,
+		extras: [
+			...formulario.querySelectorAll('input[name="extras"]:checked')
+		].map((extra) => extra.value),
+		total: calculo.total
+	};
 
-    reservas.push(reserva);
+	reservas.push(reserva);
 
-    nombreConfirmacion.textContent = reserva.nombre;
-    codigoConfirmacion.textContent = reserva.localizador;
-    emailConfirmacion.textContent = reserva.email;
-    avisoConfirmacion.hidden = false;
+	nombreConfirmacion.textContent = reserva.nombre;
+	codigoConfirmacion.textContent = reserva.localizador;
+	emailConfirmacion.textContent = reserva.email;
+	avisoConfirmacion.hidden = false;
 
-    modalGestionarReserva.close();
-    formulario.reset();
-    mostrarPaso(0);
-    actualizarPrecioEstimado();
+	modalGestionarReserva.close();
+	formulario.reset();
+	mostrarPaso(0);
+	actualizarPrecioEstimado();
 });
