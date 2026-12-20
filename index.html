@@ -17,6 +17,7 @@
 			<section class="reserva">
 				<header class="reserva__header">
 					<h2 class="reserva__title">Tu reserva</h2>
+					<button type="button" id="btnCerrarReserva" class="btnCerrarReserva">x</button>
 				</header>
 				<ol class="pasos">
 					<li>1. Fechas</li>
@@ -24,28 +25,28 @@
 					<li>3. Tus datos</li>
 					<li>4. Confirmar</li>
 				</ol>
-				<form novalidate>
+				<form id="formReserva" novalidate>
 					<fieldset class="step1">
 						<legend>¿Cuándo venís?</legend>
 
 						<label>Entrada</label>
 						<label>Salida</label>
 
-						<input type="date">
-						<input type="date">
+						<input type="date" id="entrada" required>
+						<input type="date" id="salida" required>
 
 						<label>Adultos</label>
 						<label>Niños</label>
 
-						<input type="number">
-						<input type="number">
+						<input type="number" id="adultos" min="1" required>
+						<input type="number" id="children" min="0">
 					</fieldset>
 
 					<fieldset class="step2">
 						<legend>Elige habitación</legend>
 
 						<label class="room-card">
-							<input type="radio" name="habitacion" value="estandar">
+							<input type="radio" name="habitacion" value="estandar" checked>
 							<div class="room-info">
 								<p><strong>Estándar</strong> · 90 € / noche</p>
 								<span>Cama doble, vista a la calle</span>
@@ -91,14 +92,14 @@
 						<label>Nombre</label>
 						<label>Apellidos</label>
 
-						<input type="text">
-						<input type="text">
+						<input type="text" id="nombre" name="nombre" required>
+						<input type="text" id="apellidos" name="apellidos" required>
 
 						<label class="email">E-mail</label>
-						<input type="email" class="email__input">
+						<input type="email" id="email" name="email" class="email__input" required>
 
 						<label class="telefono">Teléfono</label>
-						<input type="tel" class="telefono__input">
+						<input type="tel" id="telefono" name="telefono" class="telefono__input" required>
 
 						<label class="peticiones">Peticiones especiales (opcional)</label>
 						<textarea id="peticiones" name="peticiones" rows="4" class="peticiones__input"></textarea>
@@ -109,36 +110,55 @@
 
 						<div class="step4__box">
 							<label class="step4__boxTitle">Estancia</label>
-							<p class="estancia__dates">Del 24 de diciembre al 27 de diciembre (3 noches)</p>
-							<p class="estancia__guests">2 adultos, 1 niños</p>
+							<p class="estancia__dates"></p>
+							<p class="estancia__guests"></p>
 						</div>
 
 						<div class="step4__box">
 							<label class="step4__boxTitle">Habitación</label>
-							<p class="room__type">Habitacion superior</p>
-							<p class="room__extra">Extras: desayuno y parking</p>
+							<p class="room__type"></p>
+							<p class="room__extra"></p>
 						</div>
 
 						<div class="step4__box">
 							<label class="step4__boxTitle">Titular</label>
-							<p class="titular__name">Miguel Guzman</p>
-							<p class="titular__mail">miguel.guzman@gmail.com <span class="titular__tel"> · 123456789</span></p>
+							<p class="titular__name"></p>
+							<p class="titular__mail"> <span class="titular__tel"></span></p>
 						</div>
 
 						<div class="step4__totalPrice">
-							<span>Total: <strong>348 €</strong></span>
+							<span>Total: <strong></strong></span>
 						</div>
 					</fieldset>
 
 					<footer class="btn">
-						<button class="btnBack">Anterior</button>
-						<button class="btnNext">Siguiente</button>
-						<button class="btnCancel">Cancelar</button>
-						<button class="btnConfirm">Confirmar reserva</button>
+						<button type="button" id="btnBack" class="btnBack">Anterior</button>
+						<button type="button" id="btnCancel" class="btnCancel">Cancelar</button>
+						<button type="button" id="btnNext" class="btnNext">Siguiente</button>
+						<button type="submit" id="btnConfirm" class="btnConfirm">Confirmar reserva</button>
 					</footer>
 				</form>
 			</section>
 		</dialog>
+		<dialog id="confirmarAbandono">
+			<div class="confirmAbandono">
+				<h2 id="tituloAbandono">¿Abandonar la reserva?</h2>
+				<p>Se perderán los datos que has introducido.</p>
+
+				<button type="button" id="btnSeguirReserva">Seguir reservando</button>
+				<button type="button" id="btnAbandonarReserva">Salir</button>
+			</div>
+		</dialog>
+	</section>
+
+	<section id="confirmacionReserva" class="confirmacionReserva" hidden>
+		<h2 id="tituloConfirmacion">Reserva confirmada</h2>
+		<p>
+			Gracias, <span id="confirmacionNombre"></span>.
+			Tu localizador es <strong id="confirmacionCodigo"></strong>.
+			Te hemos enviado la confirmación a
+			<span id="confirmacionEmail"></span>.
+		</p>
 	</section>
 
 	<script src="script.js"></script>

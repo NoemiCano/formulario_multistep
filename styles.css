@@ -2,9 +2,8 @@
 	--color_primary: rgb(67, 141, 98);
 	--color_white: rgb(233, 233, 233);
 	--color_grey: rgb(125, 125, 125);
-	--color_actual: rgb(47, 104, 71);
-	--color_completado: rgb(67, 141, 98);
-
+	--color_actual: rgb(20, 128, 65);
+	--color_completado: rgb(94, 193, 135);
 }
 
 * {
@@ -15,6 +14,10 @@
 
 body {
 	font-family: Arial, Helvetica, sans-serif;
+}
+
+[hidden] {
+	display: none !important;
 }
 
 .infoHotel {
@@ -57,12 +60,22 @@ dialog {
 
 .reserva__header {
 	width: 90%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-top: 20px;
 }
 
 .reserva__title {
-	padding-top: 20px;
 	margin: 0;
 	text-align: left;
+}
+
+.btnCerrarReserva {
+	border: none;
+	background: transparent;
+	font-size: 28px;
+	cursor: pointer;
 }
 
 .pasos {
@@ -147,6 +160,11 @@ input {
 	color: var(--color_grey);
 }
 
+.price-estimate {
+	color: var(--color_grey);
+	margin-top: 15px;
+}
+
 /* ------------------- STEP 3 --------------------------- */
 
 .step3 {
@@ -155,7 +173,12 @@ input {
 	gap: 8px;
 }
 
-.email, .email__input, .telefono, .telefono__input, .peticiones, .peticiones__input {
+.email,
+.email__input,
+.telefono,
+.telefono__input,
+.peticiones,
+.peticiones__input {
 	grid-column: span 2;
 }
 
@@ -202,21 +225,113 @@ input {
 .btn button {
 	border-radius: 6px;
 	padding: 8px;
-	border: 1px solid var(--color_grey);
 }
 
 .btnBack {
-
+	border: 1px solid var(--color_grey);
 }
 
 .btnNext {
-
+	background-color: var(--color_primary);
+	color: white;
+	border: 1px solid var(--color_primary);
 }
 
 .btnCancel {
-
+	border: 1px solid var(--color_grey);
 }
 
 .btnConfirm {
+	background-color: var(--color_primary);
+	color: white;
+}
 
+
+/* ---------------------- Modal de abandono --------------------- */
+
+#confirmarAbandono {
+	width: fit-content;
+	max-width: calc(100vw - 32px);
+	margin: auto;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.confirmAbandono {
+	width: min(290px, calc(100vw - 32px));
+	margin: 0;
+	padding: 14px;
+	border: none;
+	border-radius: 9px;
+	color: #111;
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+	align-items: center;
+	gap: 8px 6px;
+	background: white;
+}
+
+#confirmarAbandono h2,
+#confirmarAbandono p {
+	grid-column: 1 / -1;
+}
+
+#confirmarAbandono h2 {
+	font-size: 13px;
+}
+
+#confirmarAbandono p {
+	font-size: 11px;
+}
+
+#btnSeguirReserva {
+	grid-column: 2;
+}
+
+#btnAbandonarReserva {
+	grid-column: 3;
+}
+
+#confirmarAbandono button {
+	padding: 6px 10px;
+	border: 1px solid #d5dbe3;
+	border-radius: 6px;
+	background-color: white;
+	font-size: 11px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+#confirmarAbandono #btnAbandonarReserva {
+	border-color: #e52222;
+	background-color: #e52222;
+	color: white;
+}
+
+#confirmarAbandono::backdrop {
+	background-color: rgba(25, 34, 48, 0.55);
+	backdrop-filter: blur(1.5px);
+}
+
+
+/* ------------ REserva confirmada --------------- */
+
+.confirmacionReserva {
+    width: min(90%, 900px);
+    margin: 24px auto;
+    padding: 28px 20px;
+    border-radius: 8px;
+    background-color: #e2f0eb;
+    color: #17324b;
+}
+
+.confirmacionReserva h2 {
+    margin-bottom: 14px;
+}
+
+.confirmacionReserva p {
+    line-height: 1.5;
 }
